@@ -20,7 +20,7 @@ Before opening, the clinic still needs hosting, an email provider, professional 
 
 ## Start here
 
-To run the app on your computer, follow the [run guide](docs/RUNNING.md).
+To run the app on your computer, follow the [run guide](docs/RUNNING.md). To try it on an iPad from anywhere, set up the [free test website](docs/TEST-WEBSITE.md) with made-up data.
 
 See the [redesign and staff access checklist](tasks.md) for screen coverage and verification.
 

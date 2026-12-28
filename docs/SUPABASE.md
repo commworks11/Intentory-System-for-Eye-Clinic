@@ -1,5 +1,7 @@
 # Bootstrap a fresh Supabase database
 
+For a temporary site with made-up data, follow the [free test website](TEST-WEBSITE.md) guide. It runs these steps for you.
+
 Use [db/supabase-bootstrap.sql](../db/supabase-bootstrap.sql) in a new Supabase PostgreSQL 17 project. Open **SQL Editor**, select the `postgres` execution role, and paste and run the entire file once. The project needs its standard `anon`, `authenticated` and `service_role` roles. The `ops` and `phase0` schemas and `optical_runtime` role must be absent. The bootstrap runs in one transaction and records the original migration names and checksums so the regular migration runner can verify them and apply future migrations.
 
 The SQL installs the full app schema and creates `optical_runtime` with login disabled. It installs no fixture, users, passwords or Supabase extensions. PostgreSQL 17 includes UUID generation and PL/pgSQL. It also leaves Supabase-managed schemas and roles under Supabase management.
