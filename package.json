@@ -26,6 +26,8 @@
     "db:encrypt": "node --env-file-if-exists=.env src/api/db/encrypt-records.ts",
     "db:seed": "node --env-file-if-exists=.env src/api/db/seed.ts",
     "db:seed:demo": "node --env-file-if-exists=.env src/api/db/seed-demo.ts",
+    "test-website:prepare": "node --env-file-if-exists=.env scripts/test-website.ts prepare",
+    "test-website:load": "node --env-file-if-exists=.env scripts/test-website.ts load",
     "check:accounts": "node --env-file-if-exists=.env scripts/check-accounts.ts",
     "check:phase0": "node --env-file-if-exists=.env scripts/check-phase0.ts",
     "check:phase1": "node --env-file-if-exists=.env scripts/check-phase0.ts --phase1",

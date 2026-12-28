@@ -1,0 +1,56 @@
+# Free test website with made-up data. See docs/TEST-WEBSITE.md. Not for real patients.
+# If Render adds a suffix to either address, correct WEB_ORIGIN and VITE_API_ORIGIN to match.
+services:
+  - type: web
+    name: iloilo-optical-test-api
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health/live
+    envVars:
+      - key: APP_ENV
+        value: staging
+      - key: PORT
+        value: "3000"
+      - key: AUTH_MODE
+        value: supabase
+      - key: WEB_ORIGIN
+        value: https://iloilo-optical-test.onrender.com
+      # Render secret file with the certificate downloaded from the Supabase dashboard.
+      - key: NODE_EXTRA_CA_CERTS
+        value: /etc/secrets/supabase-ca.crt
+      - key: WALK_IN_CASH_ENABLED
+        value: "true"
+      - key: OFFLINE_OPERATIONS_ENABLED
+        value: "true"
+      - key: PHASE4_COUNTER_ENABLED
+        value: "true"
+      - key: PHASE5_COMMISSION_ENABLED
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATA_ENCRYPTION_KEYS
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+
+  - type: web
+    name: iloilo-optical-test
+    runtime: static
+    buildCommand: npm ci && npm run build:web
+    staticPublishPath: ./dist/web
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: VITE_API_ORIGIN
+        value: https://iloilo-optical-test-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
